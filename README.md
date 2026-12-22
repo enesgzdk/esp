@@ -1,4 +1,4 @@
-# Espanyolca A1–A2 (ESP)
+# İspanyolca A1–A2 (Español)
 
 Sıfırdan **A1 → A2** İspanyolca öğreten; **disleksi dostu**, **ses/konuşma odaklı**, **çevrimdışı çalışan (PWA)** statik web uygulaması.
 
@@ -42,7 +42,7 @@ Tüm dosya yolları göreceli (`./...`) yazıldığı için uygulama `https://en
 ### Masaüstü Chrome (Windows / macOS / Linux)
 1. Chrome ile `https://enesgzdk.github.io/esp/` adresini açın.
 2. Uygulamanın sağ üstündeki **"Uygulamayı Yükle"** butonuna tıklayın *(veya Chrome adres çubuğunun sağındaki yükleme simgesine / Menü `⋮` → **Yayınla, kaydet ve paylaş** → **Sayfayı uygulama olarak yükle** seçeneğine tıklayın)*.
-3. **Yükle** onayından sonra **Espanyolca A1-A2 (ESP)** bağımsız pencere uygulaması olarak açılır ve çevrimdışı çalışır.
+3. **Yükle** onayından sonra **İspanyolca A1–A2 (Español)** bağımsız pencere uygulaması olarak açılır ve çevrimdışı çalışır.
 
 ### Mobil Chrome (Android)
 1. `https://enesgzdk.github.io/esp/` adresini Chrome ile açın.

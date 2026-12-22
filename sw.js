@@ -5,7 +5,7 @@
  * göreceli yollarla (./...) önbelleğe alarak çevrimdışı çalışmayı sağlar.
  */
 
-const CACHE_NAME = 'esp-a1a2-cache-v1';
+const CACHE_NAME = 'esp-a1a2-cache-v2';
 
 const CORE_ASSETS = [
   './',

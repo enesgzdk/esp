@@ -1,6 +1,6 @@
 {
-  "name": "Espanyolca A1-A2",
-  "short_name": "ESP",
+  "name": "İspanyolca A1–A2",
+  "short_name": "Español",
   "description": "Sıfırdan A1→A2 İspanyolca: disleksi dostu, ses ve konuşma odaklı aralıklı tekrar PWA uygulaması.",
   "start_url": "./",
   "scope": "./",
