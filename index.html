@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark" data-font="lexend">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#181a1f" />
+  <meta name="description" content="Sıfırdan A1→A2 İspanyolca: disleksi dostu, ses ve konuşma odaklı, çevrimdışı çalışan PWA uygulaması." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ESP" />
+
+  <title>Espanyolca A1–A2 · Ses Odaklı Öğrenme</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Üst Gezinme Çubuğu -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ESP</span>
+        <div class="brand-copy">
+          <h1 class="brand-title">Espanyolca</h1>
+          <span class="brand-sub">A1 → A2</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-install" id="install-btn" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span>Uygulamayı Yükle</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Temayı değiştir" title="Temayı değiştir">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="settings-btn" aria-label="Ayarlar" title="Ayarlar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ANA EKRAN -->
+    <main id="home-view" class="home-view">
+      <!-- Genel İlerleme ve Günlük Seri -->
+      <section class="summary-strip" aria-label="Genel ilerleme ve günlük seri">
+        <div class="progress-panel">
+          <div class="progress-row">
+            <span class="progress-label">Genel İlerleme</span>
+            <span class="progress-numbers">
+              <strong id="overall-percent-text">%0</strong>
+              <span id="overall-progress-text">0 / 630 öğe</span>
+            </span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Genel ilerleme">
+            <div class="progress-fill" id="overall-progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="streak-panel">
+          <div class="streak-top">
+            <span class="streak-dot" aria-hidden="true"></span>
+            <span class="streak-label">Günlük Seri</span>
+          </div>
+          <strong class="streak-value" id="streak-count">0 gün</strong>
+          <span class="streak-note" id="streak-note">Bugün ilk kartla serini başlat</span>
+        </div>
+      </section>
+
+      <!-- Aşama Seçici (1..6) -->
+      <section class="stage-section" aria-labelledby="stage-picker-label">
+        <div class="section-head">
+          <h2 id="stage-picker-label" class="section-label">Aşama Seç</h2>
+        </div>
+        <div class="stage-grid" id="stage-selector" role="group" aria-label="Aşama seçici"></div>
+      </section>
+
+      <!-- 3 Büyük Çalışma Modu Kartı -->
+      <section class="modes-section" aria-labelledby="stage-heading">
+        <div class="section-head section-head-stack">
+          <h2 id="stage-heading" class="stage-heading">Aşama 1: Tanışma &amp; Temeller</h2>
+          <p id="stage-subheading" class="stage-subheading">Ortama göre bir çalışma modu seç</p>
+        </div>
+        <div class="mode-grid" id="mode-cards"></div>
+      </section>
+    </main>
+
+    <!-- ÇALIŞMA EKRANI (Tek Büyük Kart Odaklı) -->
+    <main id="study-view" class="study-view" hidden>
+      <div class="study-topbar">
+        <button type="button" class="btn btn-back" id="study-back-btn">
+          ← Ana Ekran
+        </button>
+
+        <div class="study-meta">
+          <span class="study-stage-badge" id="study-stage-badge">Aşama 1</span>
+          <span class="study-mode-label" id="study-mode-label">Sesli / Kalıp Modu</span>
+        </div>
+
+        <span class="study-counter" id="study-counter">1 / 50</span>
+      </div>
+
+      <div class="study-progress-track" aria-hidden="true">
+        <div class="study-progress-fill" id="study-progress-bar" style="width: 2%"></div>
+      </div>
+
+      <div class="study-stage-area">
+        <div id="study-card-slot" class="study-card-slot"></div>
+        <div id="study-footer-slot" class="study-footer-slot"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- AYARLAR MODALI -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="settings-title">Ayarlar</h2>
+        <button type="button" class="icon-btn" id="settings-close-btn" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Aksan ve Ses -->
+        <div class="setting-group">
+          <span class="setting-title">İspanyolca Aksan (Web Speech API)</span>
+          <div class="segmented" id="accent-group">
+            <button type="button" class="seg-btn" data-value="es-ES">İspanya (es-ES)</button>
+            <button type="button" class="seg-btn" data-value="es-MX">Meksika (es-MX)</button>
+          </div>
+          <div class="voice-test-row">
+            <span class="setting-hint" id="voice-status-text">Tarayıcı sesi hazırlanıyor...</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="test-voice-btn">Sesi Test Et</button>
+          </div>
+        </div>
+
+        <!-- Shadowing Bekleme Süresi -->
+        <div class="setting-group">
+          <span class="setting-title">Otomatik Oynat Bekleme Süresi (Shadowing)</span>
+          <div class="segmented segmented-3" id="pause-group">
+            <button type="button" class="seg-btn" data-value="2000">2.0 sn</button>
+            <button type="button" class="seg-btn" data-value="2600">2.6 sn</button>
+            <button type="button" class="seg-btn" data-value="3200">3.2 sn</button>
+          </div>
+        </div>
+
+        <!-- Yazı Tipi -->
+        <div class="setting-group">
+          <span class="setting-title">Disleksi Dostu Yazı Tipi</span>
+          <div class="segmented" id="font-group">
+            <button type="button" class="seg-btn" data-value="lexend">Lexend</button>
+            <button type="button" class="seg-btn" data-value="atkinson">Atkinson Hyperlegible</button>
+          </div>
+        </div>
+
+        <!-- Tema -->
+        <div class="setting-group">
+          <span class="setting-title">Görünüm Teması</span>
+          <div class="segmented" id="theme-group">
+            <button type="button" class="seg-btn" data-value="dark">Koyu (Sıcak Slate)</button>
+            <button type="button" class="seg-btn" data-value="light">Açık (Krem Kağıt)</button>
+          </div>
+        </div>
+
+        <!-- Sesli Geri Bildirim -->
+        <div class="setting-group setting-row">
+          <div>
+            <span class="setting-title">Gramer Sesli Geri Bildirim</span>
+            <span class="setting-hint">Doğru / yanlış cevaplarda yumuşak uyarı sesi çal</span>
+          </div>
+          <label class="autoplay-switch" for="sfx-toggle">
+            <input type="checkbox" id="sfx-toggle" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <!-- PWA Kurulum -->
+        <div class="setting-group">
+          <span class="setting-title">Uygulama Kurulumu (PWA)</span>
+          <p class="setting-hint" id="install-hint">Chrome üzerinden masaüstü veya mobil uygulama olarak kurulabilir.</p>
+          <button type="button" class="btn btn-primary btn-block" id="settings-install-btn" hidden>
+            Uygulamayı Yükle
+          </button>
+        </div>
+
+        <!-- İlerleme Dışa / İçe Aktar -->
+        <div class="setting-group">
+          <span class="setting-title">İlerleme Yedeği (JSON)</span>
+          <div class="backup-actions">
+            <button type="button" class="btn btn-secondary" id="export-btn">
+              İlerlemeyi Dışa Aktar (JSON)
+            </button>
+            <label class="btn btn-secondary file-btn" for="import-input">
+              İçe Aktar (JSON)
+              <input type="file" id="import-input" accept="application/json,.json" hidden />
+            </label>
+          </div>
+          <button type="button" class="btn btn-danger-ghost" id="reset-progress-btn">
+            İlerlemeyi Sıfırla
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="./storage.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
